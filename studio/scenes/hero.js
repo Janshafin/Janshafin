@@ -21,7 +21,7 @@ float gild(vec2 id){
   // the gilding front: crosses the sculpture once per loop; each top block turns gold, then back
   float ph = fract(uT - (id.x * .8 + id.y * .45 + 12.) / 26.);
   float x = ph * 6.;
-  return smoothstep(0., .18, x) * smoothstep(1., .82, x);   // a crisp band: blocks turn fully gold, then back
+  return smoothstep(0., .18, x) * (1. - smoothstep(.82, 1., x));   // a crisp band: blocks turn fully gold, then back
 }
 float bounds(vec3 p){ vec2 pl = p.xz - C0; return sdBox(vec3(pl.x, p.y - 2., pl.y), vec3(N * U + .2, 2.4, N * U + .2)); }
 vec2 map(vec3 p){

@@ -1,6 +1,6 @@
 // LOT 04, Custodian. Intents travel toward one gate: the Policy Agent, fail-closed. Plaster intents
 // pass and become gold on the far side (executed through KeeperHub, with a receipt). Ink intents
-// stop at the gate and go down. Four of the six are ink: the four malicious intents of demo:blocked.
+// stop at the gate and go down. Four of the ten are ink: the four malicious intents of demo:blocked.
 import { lot } from "./lot.js";
 
 export default lot({
@@ -19,10 +19,10 @@ vec2 map(vec3 p){
   res = opU(res, vec2(sdBox(p - vec3(0., .55, .42), vec3(.12, .55, .12)), 1.));
   res = opU(res, vec2(sdBox(p - vec3(0., .55, -.42), vec3(.12, .55, .12)), 1.));
   res = opU(res, vec2(sdBox(p - vec3(0., 1.18, 0.), vec3(.12, .08, .54)), 1.));
-  // six intents in a loop; 0 and 3 are approved
-  for(int i = 0; i < 6; i++){
-    float s = fract(uT + float(i) / 6.);
-    bool ok = i == 0 || i == 3;
+  // ten intents in a loop; four are ink and are rejected
+  for(int i = 0; i < 10; i++){
+    float s = fract(uT + float(i) / 10.);
+    bool ok = !(i == 1 || i == 4 || i == 6 || i == 9);     // four ink: the four malicious intents
     float x = mix(-2.2, 2.2, s);
     float y = S + (ease(s / .05) - 1.) * .3 - ease((s - .95) / .05) * .3;
     float m = 3.;
@@ -34,8 +34,8 @@ vec2 map(vec3 p){
 }
 void cam(float t, out vec3 ro, out vec3 ta, out float zoom){
   float a = 6.28318 * t;
-  ro = vec3(-3.3 + .15 * sin(a), 1.9, 3.3);
-  ta = vec3(-.9, .45, -1.1);
-  zoom = 3.0;
+  ro = vec3(-3.0 + .15 * sin(a), 1.75, 3.0);
+  ta = vec3(-.85, .45, -1.05);
+  zoom = 3.2;
 }`,
 });

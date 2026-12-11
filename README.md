@@ -2,8 +2,8 @@
   KLEIN. One room painted International Klein Blue, objects built from plaster blocks, gold leaf
   only on the thing each mechanism protects. Every plate is ray-marched in studio/ from one shared
   world (studio/scenes/klein.js), so no project gets its own palette.
-      cd studio && npm ci && NOFETCH=1 node render.mjs            # all plates
-      NOFETCH=1 node render.mjs breakwater --still --at=0.5          # one still frame
+      cd studio && npm ci && node render.mjs                       # all plates
+      node render.mjs breakwater --still --at=0.5                    # one still frame
   Status labels come from each repo's own README. Nothing here claims more than the repo does.
 -->
 
@@ -19,7 +19,7 @@
   <img src="./assets/breakwater.webp" width="100%" alt="Lot 01, Breakwater. Two basins of gold blocks, which stand for pool liquidity. The same attack, a row of black blocks, rolls toward both. The basin with no hook drains to 3.79 percent. The other sits behind a plaster breakwater: the attack strikes the wall, the swap reverts with ControlDrift, and the gold stays at 100 percent.">
 </a>
 
-**01 · [BREAKWATER](https://github.com/Janshafin/BREAKWATER)** — a Uniswap v4 hook that makes a swap revert when the token’s admins, minters or code change without the issuer’s public notice (an ENSv2 text record). It never blocks liquidity removal. In the ReplayDOT run on Sepolia the hookless twin pool lost 96.21%; the protected pool reverted with `ControlDrift`. Two deterministic agents, a keeper and an LP exit agent, ran the live demo.<br>
+**01 · [BREAKWATER](https://github.com/Janshafin/BREAKWATER)** — a Uniswap v4 hook that makes a swap revert when the token’s admins, minters or code change without the issuer’s public notice (in MANAGED mode, an ENSv2 text record). The hook never blocks liquidity removal. In the ReplayDOT run on Sepolia (SNAPSHOT mode, the team’s own test tokens) the hookless twin pool lost 96.21%; the protected pool reverted with `ControlDrift`. Two deterministic agents, a keeper and an LP exit agent, ran the live demo.<br>
 <sub>ETHGlobal Agentic Markets 2026, team build · Solidity, Foundry, Uniswap v4, ENSv2, TypeScript · **Demonstrated on Sepolia**, 331 of 331 verifier checks pass · [read-only monitor](https://ui-rho-swart.vercel.app)</sub>
 
 <br>

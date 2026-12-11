@@ -22,10 +22,9 @@
   document.getElementById("ui").innerHTML = spec.html || "";
   await document.fonts.ready;
   const data = params.get("data") ? await (await fetch(params.get("data"))).json() : null;
-  const repos = await fetch("/data/repos.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const scene = spec.setup
     ? await spec.setup({ canvas: document.getElementById("gl"), w: spec.w, h: spec.h,
-                         dpr: Number(params.get("dpr") || 2), data, repos, ui: document.getElementById("ui"), under: document.getElementById("under"), card })
+                         dpr: Number(params.get("dpr") || 2), data, ui: document.getElementById("ui"), under: document.getElementById("under"), card })
     : null;
   window.__spec = { w: spec.w, h: spec.h, frames: spec.frames || 1, fps: spec.fps || 20 };
   window.__frame = (i) => { if (scene) scene.frame(i / (spec.frames || 1)); return true; };

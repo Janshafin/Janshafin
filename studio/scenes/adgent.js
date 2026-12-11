@@ -13,11 +13,11 @@ float bounds(vec3 p){ return sdBox(p - vec3(0., .5, 0.), vec3(2.4, .7, .5)); }
 vec2 map(vec3 p){
   vec2 res = vec2(p.y, 0.);
   if(bounds(p) > .3) return res;
-  res = opU(res, vec2(sdBox(p - vec3(0., .05, 0.), vec3(2.2, .1, .26)), 1.));    // the agent's feed
+  res = opU(res, vec2(sdBox(p - vec3(0., .1, 0.), vec3(2.2, .1, .26)), 1.));    // the agent's feed
   for(int i = 0; i < 7; i++){
     float s = fract(uT + float(i) / 7.);
     float x = mix(-2.05, 2.05, s);
-    float y = .2 + S + (ease(s / .05) - 1.) * .3 - ease((s - .95) / .05) * .3;
+    float y = .2 + S + (ease(s / .05) - 1.) * .4 - ease((s - .95) / .05) * .4;   // rise out of the feed, sink back in
     float m = 1.;
     if(i == 0){
       // the sale: lifts as it is approved on PayPal, settles, and is gold from then on

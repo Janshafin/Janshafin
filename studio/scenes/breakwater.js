@@ -112,7 +112,7 @@ export default {
   <div class="k">
     <div class="k-top"><span>Lot 01</span><span>ETHGlobal Agentic Markets 2026</span><span class="r">Uniswap v4 · ENSv2 · Sepolia</span></div>
     <h2 class="lot-name">Breakwater</h2>
-    <p class="lot-sub">A Uniswap v4 hook. A swap reverts when the token’s admins, minters or code change without the issuer’s public notice. The LP exit is never blocked.</p>
+    <p class="lot-sub">A Uniswap v4 hook. A swap reverts when the token’s admins, minters or code change without the issuer’s public notice. The hook never blocks the LP exit.</p>
     <div class="tag" style="left:44px;bottom:118px"><b id="bw-left">100.00%</b>Hookless twin</div>
     <div class="tag" style="left:250px;bottom:118px"><b class="g">100.00%</b>Behind the hook</div>
     <div class="tag" style="left:44px;bottom:196px">Liquidity left in the pool</div>

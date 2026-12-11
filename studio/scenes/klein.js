@@ -5,13 +5,13 @@
 // supplies everything else, so no plate can drift into its own palette.
 import { shaderPlate } from "./gl.js";
 
-// Materials: 0 floor (the pigment), 1 plaster, 2 gold leaf, 3 plaster in shade.
+// Materials: 0 floor (the pigment), 1 plaster, 2 gold leaf, 3 ink (the foreign object).
 export const KLEIN = /* glsl */ `
 const vec3 IKB = vec3(.0, .036, .40);              // Klein blue pigment, linear
 const vec3 KEY = normalize(vec3(-.88, .6, -.1));   // one large soft key, low from the left: raking light
 const vec3 KEYC = vec3(1., .955, .88) * 2.6;
 const vec3 PLASTER = vec3(.80, .78, .73);
-const vec3 GOLDF0 = vec3(1., .74, .30);
+const vec3 GOLDF0 = vec3(1., .68, .22);
 
 vec3 nrm(vec3 p){
   const vec2 e = vec2(1, -1) * .0006;
@@ -58,6 +58,16 @@ vec3 room(vec3 rd){
   float up = clamp(rd.y * .5 + .5, 0., 1.);
   return IKB * (.42 + .42 * up) + IKB * .3 * pow(max(dot(rd, KEY), 0.), 6.);
 }
+#ifdef GRID_XZ
+// joints across x and z too, for scenes built from solid masses rather than one column per block
+float gridXZ(vec3 p, vec3 n){
+  vec2 c = (p.xz - GRID_XZ) / BLOCK, fw = fwidth(c);
+  vec2 d = abs(fract(c + .5) - .5) / max(fw, 1e-4);
+  float lx = (1. - smoothstep(.6, 1.6, d.x)) * step(abs(n.x), .5);
+  float lz = (1. - smoothstep(.6, 1.6, d.y)) * step(abs(n.z), .5);
+  return 1. - .3 * max(lx, lz) * clamp(1. - max(fw.x, fw.y) * 4., 0., 1.);
+}
+#endif
 vec3 shade(vec3 p, vec3 n, vec3 rd, float m){
   float ao = occl(p, n);
   float sh = shadow(p + n * .004, KEY);
@@ -76,9 +86,14 @@ vec3 shade(vec3 p, vec3 n, vec3 rd, float m){
     // block joints: a fine engraved line every BLOCK on the vertical faces
     float jd = abs(fract(p.y / BLOCK + .5) - .5) * BLOCK, fw = fwidth(p.y);
     float joint = 1. - .32 * (1. - smoothstep(.002, .002 + fw * 1.5, jd)) * step(abs(n.y), .5) * clamp(1. - fw * 60., 0., 1.);
-    vec3 alb = PLASTER * pores * joint * (m > 2.5 ? .55 : 1.);
+#ifdef GRID_XZ
+    joint *= gridXZ(p, n);
+#endif
+    if(m > 2.5) joint = 1.;                          // shaded blocks move: no engraved lines on them
+    vec3 alb = m > 2.5 ? vec3(.030, .030, .034) * pores : PLASTER * pores * joint;   // 3: ink, the foreign object
     float wrap = clamp((dot(n, KEY) + .35) / 1.35, 0., 1.);
     plaster = alb * (KEYC * dif * sh + KEYC * .07 * wrap * (1. - sh) + (sky + bounce) * ao);
+    if(m > 2.5) plaster += vec3(.5, .52, .6) * .25 * pow(max(dot(reflect(rd, n), KEY), 0.), 24.) * sh + IKB * .35 * pow(1. - max(dot(n, -rd), 0.), 3.);
   }
   float g = m > 2.5 ? 0. : clamp(m - 1., 0., 1.);
   if(g > 0.){
@@ -90,10 +105,13 @@ vec3 shade(vec3 p, vec3 n, vec3 rd, float m){
     float fre = pow(1. - max(dot(n, -rd), 0.), 5.);
     vec3 F = GOLDF0 + (1. - GOLDF0) * fre * .25;     // leaf, not mirror: keep grazing angles gold
     float spec = pow(max(dot(r, KEY), 0.), mix(90., 22., rough)) * sh;
-    vec3 env = room(r) * .45 + vec3(1., .9, .75) * 1.15 * smoothstep(-.15, .7, r.y) * (.6 + .4 * leaf);
+    vec3 env = room(r) * .45 + vec3(1., .86, .66) * .75 * smoothstep(-.15, .7, r.y) * (.6 + .4 * leaf);
     vec3 metal = F * (env * ao + KEYC * spec * 1.4) * .7;
-    vec3 satin = GOLDF0 * (KEYC * .55 * dif * sh + (vec3(.32, .3, .27) + IKB * .25) * ao);
+    vec3 satin = GOLDF0 * GOLDF0 * (KEYC * .5 * dif * sh + (vec3(.30, .27, .22) + IKB * .2) * ao);
     gold = (metal + satin) * (.86 + .14 * leaf);
+#ifdef GRID_XZ
+    gold *= .35 + .65 * gridXZ(p, n);
+#endif
   }
   return mix(plaster, gold, g);
 }
@@ -121,9 +139,10 @@ vec3 lens(vec3 ro, vec3 ta, vec2 uv, float zoom){
 
 // Build a plate from a scene's GLSL (map + cam). Two samples per pixel on a rotated grid,
 // so block edges stay clean at GitHub's scale.
-export function kleinPlate({ canvas, w, h, dpr, glsl, step = 0.2, block = 0.3 }) {
+export function kleinPlate({ canvas, w, h, dpr, glsl, step = 0.2, block = 0.3, grid = null }) {
   const frag = `
 #define STEP ${step.toFixed(3)}
+${grid ? `#define GRID_XZ vec2(${grid[0].toFixed(3)}, ${grid[1].toFixed(3)})` : ""}
 #define BLOCK ${block.toFixed(3)}
 // 1 while tracing camera rays: scenes may cap steps at cell walls then, never in shadows or AO
 float WALLS = 1.;

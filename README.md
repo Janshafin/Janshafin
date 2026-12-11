@@ -1,45 +1,76 @@
 <!--
-  MINTED TYPE. Every plate is rendered in studio/: inflated 3D letters ray-marched from Unbounded
-  glyph distance fields, with backdrop, material and motion seeded by each repo's latest commit hash.
-      cd studio && npm ci && node render.mjs
-  Receipts is rebuilt nightly from GitHub's public contribution calendar.
+  KLEIN. One room painted International Klein Blue, objects built from plaster blocks, gold leaf
+  only on the thing each mechanism protects. Every plate is ray-marched in studio/ from one shared
+  world (studio/scenes/klein.js), so no project gets its own palette.
+      cd studio && npm ci && NOFETCH=1 node render.mjs            # all plates
+      NOFETCH=1 node render.mjs breakwater --still --at=0.5          # one still frame
+  Status labels come from each repo's own README. Nothing here claims more than the repo does.
 -->
 
 <a href="https://janshafin.github.io/My_Portfolio/">
-  <img src="./assets/hero.webp" width="100%" alt="Jan Shafin, minted in inflated 3D chrome letters. The letters drift apart and tumble, then snap together into the name while a ring of light runs across the floor. Traits: web3 developer and creative director, culture plus code, Ethereum, 6 builds minted in 2026. Material and backdrop are seeded by this repo's latest commit.">
+  <img src="./assets/hero.webp" width="100%" alt="Jan Shafin. Ethereum systems where autonomous agents can act, and can't cheat. A stepped plaster sculpture stands in a room painted Klein blue, three gold blocks at its summit; a band of gold leaf sweeps across its terraces and passes. Web3 developer, creative director, culture plus code.">
 </a>
+
+**Jan Shafin** — web3 developer and creative director. I build Ethereum systems where autonomous agents can act, and can’t cheat. Below: six works, each labelled with its status as its own repo states it.
+
+<br>
+
+<a href="https://github.com/Janshafin/BREAKWATER">
+  <img src="./assets/breakwater.webp" width="100%" alt="Lot 01, Breakwater. Two basins of gold blocks, which stand for pool liquidity. The same attack, a row of black blocks, rolls toward both. The basin with no hook drains to 3.79 percent. The other sits behind a plaster breakwater: the attack strikes the wall, the swap reverts with ControlDrift, and the gold stays at 100 percent.">
+</a>
+
+**01 · [BREAKWATER](https://github.com/Janshafin/BREAKWATER)** — a Uniswap v4 hook that makes a swap revert when the token’s admins, minters or code change without the issuer’s public notice (an ENSv2 text record). It never blocks liquidity removal. In the ReplayDOT run on Sepolia the hookless twin pool lost 96.21%; the protected pool reverted with `ControlDrift`. Two deterministic agents, a keeper and an LP exit agent, ran the live demo.<br>
+<sub>ETHGlobal Agentic Markets 2026, team build · Solidity, Foundry, Uniswap v4, ENSv2, TypeScript · **Demonstrated on Sepolia**, 331 of 331 verifier checks pass · [read-only monitor](https://ui-rho-swart.vercel.app)</sub>
+
+<br>
 
 <a href="https://github.com/Janshafin/flasharb">
-  <img src="./assets/flasharb.webp" width="100%" alt="01 of 06, FLASHARB: atomic flash arbitrage between Uniswap v4 and 1inch Aqua, minted at ETHGlobal Mumbai 2026. The word rides a chrome loop like a rollercoaster, upside down along the bottom, and comes home: borrowed, traded and repaid inside one unlock. Invariant: the sum of deltas is zero.">
+  <img src="./assets/flasharb.webp" width="100%" alt="Lot 02, flasharb. A plaster balance beam with a gold stack on one end and a plaster stack on the other. A gold block crosses to the far side and comes back; the beam tips and returns to level, and a small gold block, the spread, drops out into a tray.">
 </a>
+
+**02 · [flasharb](https://github.com/Janshafin/flasharb)** — atomic flash arbitrage between Uniswap v4 and 1inch Aqua, inside one `PoolManager.unlock`. It borrows through v4 flash accounting (no flash-loan fee), trades against an Aqua strategy priced by SwapVM, and keeps the spread. Every delta nets to zero or the whole transaction reverts, so a bad arb costs only gas.<br>
+<sub>ETHGlobal Mumbai 2026 · Solidity executor, searcher bot, dashboard · **Tested on a local chain**, Flow A in both directions · Huff executor in progress (33 differential tests)</sub>
+
+<br>
 
 <a href="https://github.com/Janshafin/TrustLine">
-  <img src="./assets/trustline.webp" width="100%" alt="02 of 06, TRUSTLINE: a private solvency check for agent-to-agent payments, minted at ETHOnline 2026. The word is sealed inside a frosted glass slab, glowing but unreadable, and a single bright bit slips out. Invariant: only one bit comes out.">
+  <img src="./assets/trustline.webp" width="100%" alt="Lot 03, TrustLine. A stack of gold blocks, an agent's balance, stands on a plinth. A plaster enclave lowers over it and seals it. One small gold block, the answer yes, slides out to the other agent's plinth. The balance itself is never shown.">
 </a>
+
+**03 · [TrustLine](https://github.com/Janshafin/TrustLine)** — agent-to-agent payments with a private solvency check. Before one agent pays another, TrustLine checks the payer can cover the deal and returns only yes or no; a Privy wallet then releases the payment. Designed to run inside a Chainlink CRE confidential workflow and to be sold per call over x402.<br>
+<sub>ETHOnline 2026 · Chainlink CRE, Privy, Bazantic, x402, TypeScript · **CRE workflow simulated** (no enclave yet), one Sepolia payment verified, x402 partial, deal registry mocked</sub>
+
+<br>
 
 <a href="https://github.com/Janshafin/Custodian">
-  <img src="./assets/custodian.webp" width="100%" alt="03 of 06, CUSTODIAN: a treasury run by five agents, minted at DoraHacks Agent Economy. Each letter spins like a slot-machine reel and locks in turn while five lamps light, then gold runs through the word. Invariant: no approval, no execution.">
+  <img src="./assets/custodian.webp" width="100%" alt="Lot 04, Custodian. A line of blocks travels toward a plaster gate. The plaster ones pass through and turn gold on the far side, executed. The black ones stop at the gate and drop into a pit in front of it: rejected by a fail-closed policy.">
 </a>
 
-<a href="https://github.com/Janshafin/Blue-Carbon-MRV">
-  <img src="./assets/bluecarbon.webp" width="100%" alt="04 of 06, BLUE CARBON: measurement, reporting and verification for mangrove restoration, recorded on Ethereum Sepolia. The word floats half in rippling water while a survey line marks the plots verified. Invariant: a score of 75 or more and zero flags.">
-</a>
+**04 · [Custodian](https://github.com/Janshafin/Custodian)** — a treasury run by five agents with strict privilege isolation. Language models read signals and propose intents; a fail-closed rules engine approves or rejects; only approved intents reach KeeperHub for execution; an HMAC ledger audits every step.<br>
+<sub>KeeperHub Agent Economy Hackathon, DoraHacks 2026 · TypeScript, json-rules-engine, KeeperHub · **Mock mode end to end**, 4 of 4 malicious intents blocked · live transaction not yet recorded</sub>
+
+<br>
 
 <a href="https://github.com/Janshafin/ADGENT">
-  <img src="./assets/capsule.webp" width="100%" alt="05 and 06 of 06. ADGENT, PayPal AI Hackathon 2026: ads inside AI shopping agents that only pay when a sale settles; the letters inflate one by one. GigForge, live on Vercel: an AI co-founder for freelancers; the letters get hammered flat on the beat and spring back.">
+  <img src="./assets/adgent.webp" width="100%" alt="Lot 05, ADGENT. Plaster blocks, sponsored offers, ride along a long plaster feed. One of them lifts as the shopper approves payment, turns gold, and rides on: the only offer the merchant pays for.">
 </a>
 
-<a href="https://github.com/Janshafin?tab=repositories">
-  <img src="./assets/activity.webp" width="100%" alt="Receipts: the last year of public contributions as a sheet of 3D bubble wrap, one bubble per day, inflated by how much went in, quiet days flat. Rebuilt every night.">
+**05 · [ADGENT](https://github.com/Janshafin/ADGENT)** — PayPal ads for the AI-shopping era. Merchants launch campaigns built from their PayPal sales data; the ads run inside AI shopping agents over MCP, ranked relevance first, and the merchant pays only when a sale settles on PayPal.<br>
+<sub>PayPal AI Hackathon 2026 · TypeScript, MCP, Claude, PayPal REST, AG Grid · **Deployed demo**, runs on a PayPal simulator without sandbox keys · MIT</sub>
+
+<br>
+
+<a href="https://github.com/Janshafin/Blue-Carbon-MRV">
+  <img src="./assets/bluecarbon.webp" width="100%" alt="Lot 06, Blue Carbon MRV. A field of plaster plots grows taller, the change in vegetation between planting and monitoring. When the field scores as eligible, a gold block, one credit, rises out of a plaster registry plinth beside it.">
 </a>
 
-<a href="https://janshafin.github.io/My_Portfolio/">
-  <img src="./assets/closing.webp" width="100%" alt="gm. Let's build something verifiable. Email janshafin09@gmail.com, phone +91 63690 56143, portfolio janshafin.github.io/My_Portfolio. Onchain: Solidity, Foundry, Uniswap v4, Chainlink CRE. Product: TypeScript, React, Python, FastAPI. Agents: Claude, MCP, x402.">
-</a>
+**06 · [Blue Carbon MRV](https://github.com/Janshafin/Blue-Carbon-MRV)** — measurement, reporting and verification for mangrove restoration. A field photo with GPS goes in; Sentinel-2 NDVI change and EXIF checks produce a score; eligible plots (score 75 or more, no flags) are credited by a contract on Sepolia.<br>
+<sub>React, FastAPI, Sentinel-2, Web3.py · **Contract deployed on Sepolia** ([0x815F…9442](https://eth-sepolia.blockscout.com/address/0x815F9122D29471e161D66068Eef9a508EC079442)) · NDVI mock mode by default, live Copernicus mode built</sub>
 
-<p align="center">
-  <a href="https://janshafin.github.io/My_Portfolio/"><b>Portfolio</b></a> &nbsp;&nbsp;
-  <a href="mailto:janshafin09@gmail.com"><b>janshafin09@gmail.com</b></a> &nbsp;&nbsp;
-  <a href="tel:+916369056143"><b>+91 63690 56143</b></a> &nbsp;&nbsp;
-  <a href="https://gigforce-iota.vercel.app"><b>GigForge, live</b></a>
-</p>
+<br>
+
+**Also** — [GigForge](https://github.com/Janshafin/gigforce), an AI co-founder for freelancers, [live](https://gigforce-iota.vercel.app) · [LifeOS Agent](https://github.com/Janshafin/lifeos_agent), an OpenEnv RL environment for cascading personal crises with five verifiable reward functions; 80 GRPO steps raised the best sample from 0.840 to 0.890, while the five-sample average fell to 0.772 ([Space](https://huggingface.co/spaces/heyjan/lifeos-agent)) · [GrantPath](https://github.com/Janshafin/grantpath), a hyperlocal scholarship finder that drafts essays with Claude.
+
+**Works with** — Solidity, Foundry, Uniswap v4, Chainlink CRE · TypeScript, React, Python, FastAPI · Claude, MCP, x402.
+
+**Contact** — [janshafin.github.io/My_Portfolio](https://janshafin.github.io/My_Portfolio/) · [janshafin09@gmail.com](mailto:janshafin09@gmail.com) · [+91 63690 56143](tel:+916369056143)

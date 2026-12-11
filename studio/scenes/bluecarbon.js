@@ -1,51 +1,41 @@
-// 04 BLUE CARBON: the word floats half under still tidal water, bobbing on a slow swell, its
-// reflection completing it. A survey line crosses the water and marks the mangrove plots verified.
-import { minted } from "./minted.js";
-import { layout, quat, TAU } from "./type3d.js";
+// LOT 06, Blue Carbon MRV. A field of mangrove plots grows between the planting baseline and the
+// monitoring window (the NDVI change). When the plot scores as eligible, one credit is minted:
+// a gold block rises out of the registry plinth.
+import { lot } from "./lot.js";
 
-const WATER = 1.35;
-
-const PRE = /* glsl */ ``;
-const POST = /* glsl */ `
-#define FLOORFX
-#define FLOORN
-float swell(vec2 p){
-  return .5 * sin(p.x * 1.3 + TAU * uT) + .35 * sin(p.x * 2.1 - p.y * 1.7 - TAU * uT * 2.) + .2 * sin(p.y * 3.3 + TAU * uT);
+export default lot({
+  no: "06", event: "Mangrove restoration MRV", stack: "React · FastAPI · Sentinel-2 · Web3.py · Sepolia",
+  name: "Blue Carbon MRV",
+  sub: "Field photo and GPS in, Sentinel-2 NDVI change and a score out. Eligible plots (score ≥ 75, no flags) are credited by a contract on Sepolia.",
+  foot: ["Contract on Sepolia", "NDVI mock mode by default", "Live Sentinel-2 mode built"],
+  glsl: /* glsl */ `
+const float U = .2;
+const vec2 C = vec2(-.35, 0.);
+float grow(vec2 id, float t){
+  float lag = hash12(id + 5.) * .18 + (id.x + 4.) / 8. * .12;
+  return ease((t - .08 - lag) / .2) * (1. - ease((t - .88 - hash12(id) * .05) / .07));
 }
-vec3 floorN(vec3 p){
-  float e = .02, h = swell(p.xz);
-  vec2 g = vec2(swell(p.xz + vec2(e, 0.)) - h, swell(p.xz + vec2(0., e)) - h) / e;
-  return normalize(vec3(-g.x * .035, 1., -g.y * .035));
+float bounds(vec3 p){ return sdBox(p - vec3(.2, .5, 0.), vec3(1.6, .7, .7)); }
+vec2 map(vec3 p){
+  vec2 res = vec2(p.y, 0.);
+  if(bounds(p) > .3) return res;
+  vec2 l = p.xz - C, id0 = floor(l / U);
+  for(int j = -1; j <= 1; j++) for(int i = -1; i <= 1; i++){
+    vec2 id = clamp(id0 + vec2(i, j), vec2(-5., -3.), vec2(4., 2.));
+    vec2 q = l - (id + .5) * U;
+    float h = U * (.5 + (1. + 2. * hash12(id + 9.)) * grow(id, uT));
+    res = opU(res, vec2(sdRBox(vec3(q.x, p.y - h * .5, q.y), vec3(U * .43, h * .5, U * .43), .01), 1.));
+  }
+  // the registry plinth, and the credit it mints
+  res = opU(res, vec2(sdBox(p - vec3(1.45, .15, 0.), vec3(.2, .15, .2)), 1.));
+  float k = ease((uT - .5) / .1) - ease((uT - .86) / .08);
+  res = opU(res, vec2(cube(p, vec3(1.45, .3 + .12 * (2. * k - 1.), 0.), .12), 2.));
+  return res;
 }
-vec3 floorFx(vec3 p){
-  // the survey line, and a soft verified grid behind it
-  float sx = mix(-9., 9., fract(uT));
-  float line = exp(-pow((p.x - sx) * 9., 2.)) * smoothstep(5., 1., abs(p.z));
-  vec2 g = abs(fract(p.xz * .9) - .5);
-  float grid = smoothstep(.47, .5, max(g.x, g.y)) * step(p.x, sx) * smoothstep(7., 1., abs(p.z));
-  return uRim * (line * .45 + grid * .22);
-}`;
-
-export default minted({
-  w: 1200, h: 640, frames: 96, repo: "Blue-Carbon-MRV", index: "04 / 06",
-  palettes: ["Deep Sea", "Acid"], materials: ["Candy", "Pearl"],
-  candy: [.05, .62, .4],
-  chars: "BLUECARBON", R: .17, floorY: WATER,
-  cam: { ro: [0, 2.9, 12.5], ta: [0, 1.7, 0], zoom: 1.78 },
-  lede: "Measurement, reporting and verification for mangrove restoration: field photos, Sentinel-2 NDVI and EXIF checks, then a record on Sepolia.",
-  traits: ({ pal, mat, sha }) => [
-    ["Invariant", "Score 75+ and zero flags"], ["Minted at", "Ethereum Sepolia"], ["Stack", "Python, FastAPI, Web3.py, Sentinel-2"],
-    ["Status", "Dev mode can mock NDVI"], ["Material", mat], ["Backdrop", pal], ["Seed", sha],
-  ],
-  init(env) {
-    env.home = layout(env.atlas, "BLUE CARBON", { y: WATER + .34 });
-  },
-  choreo(t, env) {
-    return env.home.map((h, i) => {
-      // bob on the swell: each letter a little behind its neighbour
-      const ph = TAU * t - h.x * .45;
-      return { pos: [h.x, h.y + Math.sin(ph) * .07, 0], gi: h.gi, q: quat(0, 0, 1, Math.cos(ph) * .05), s: 1, mat: env.matId };
-    });
-  },
-  glsl: PRE, glslAfter: POST,
+void cam(float t, out vec3 ro, out vec3 ta, out float zoom){
+  float a = 6.28318 * t;
+  ro = vec3(-.5 + .15 * sin(a), 2.1, 4.3);
+  ta = vec3(-1.0, .45, 0.);
+  zoom = 3.1;
+}`,
 });

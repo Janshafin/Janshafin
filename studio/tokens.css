@@ -31,9 +31,15 @@ body { -webkit-font-smoothing: antialiased; font-family: "Schibsted", system-ui,
 /* lot plates */
 .lot-no { position: absolute; left: 44px; top: 70px; font: 500 15px/1 "Plex Mono", monospace; letter-spacing: .1em; color: var(--gold); }
 .lot-name { position: absolute; left: 40px; top: 92px; font-weight: 800; font-size: 96px; line-height: .9; letter-spacing: -.05em; }
-.lot-sub { position: absolute; left: 44px; top: 196px; width: 380px; font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
+.lot-sub { position: absolute; left: 44px; top: 206px; width: 360px; font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
 .cond { position: absolute; right: 44px; top: 30px; padding: 8px 12px; border: 1px solid var(--gold);
   font: 500 11px/1 "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .tag { position: absolute; font: 500 12px/1.35 "Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .tag b { display: block; font: 800 34px/1 "Schibsted", sans-serif; letter-spacing: -.03em; text-transform: none; color: var(--bone); margin-bottom: 6px; }
 .tag b.g { color: var(--gold); }
+.bw-revert { position: absolute; right: 44px; bottom: 118px; padding: 9px 12px; border: 1px solid var(--gold);
+  font: 500 12px/1 "Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); opacity: 0; }
+.bw-revert i { font-style: normal; text-transform: none; letter-spacing: .02em; color: var(--bone); }
+.lot-name.s { top: 72px; font-size: 76px; }
+.lot-sub.s { top: 162px; width: 380px; font-size: 17px; }
+.lot-sub i { font-style: normal; font-family: "Plex Mono", monospace; font-size: .86em; letter-spacing: 0; }

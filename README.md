@@ -69,8 +69,33 @@
 
 <br>
 
-**Also** — [GigForge](https://github.com/Janshafin/gigforce), an AI co-founder for freelancers, [live](https://gigforce-iota.vercel.app) · [LifeOS Agent](https://github.com/Janshafin/lifeos_agent), an OpenEnv RL environment for cascading personal crises with five verifiable reward functions; 80 GRPO steps raised the best sample from 0.840 to 0.890, while the five-sample average fell to 0.772 ([Space](https://huggingface.co/spaces/heyjan/lifeos-agent)) · [GrantPath](https://github.com/Janshafin/grantpath), a hyperlocal scholarship finder that drafts essays with Claude.
+<a href="https://github.com/Janshafin?tab=repositories">
+  <img src="./assets/hackathons.webp" width="100%" alt="Hackathons. Seven plinths in a row, one per event. A result rises out of each in turn: two gold stacks for the finals, plaster blocks for the entries.">
+</a>
 
-**Works with** — Solidity, Foundry, Uniswap v4, Chainlink CRE · TypeScript, React, Python, FastAPI · Claude, MCP, x402.
+**Hackathons** — Finalist, Top 10, at the US Council Snapchat Hackathon (a Snapchat Lens made in Lens Studio) · Finalist, Grand Finale, at the Meta PyTorch OpenEnv Hackathon × Scaler SST ([Work-Life AI Environment](https://github.com/Janshafin/openev-project)) · entries at ETHGlobal Mumbai 2026 (flasharb), ETHGlobal ETHOnline 2026 (TrustLine), DoraHacks Agent Economy 2026 (Custodian), PayPal AI Hackathon 2026 (ADGENT) and ETHGlobal Agentic Markets 2026 (BREAKWATER).<br>
+<sub>Finalist: selected for the final round. Entry: built at the event. No prize is claimed here.</sub>
+
+<br>
+
+<a href="https://github.com/Janshafin?tab=repositories">
+  <img src="./assets/toolchain.webp" width="100%" alt="Toolchain. Three towers extrude from the floor one layer at a time, one layer per tool, each capped in gold: contracts and chains, agents and payments, apps, data and tests.">
+</a>
+
+**Toolchain** — every tool here is in the code or manifests of at least one build above.<br>
+<sub>**Contracts and chains:** Solidity, Huff, Foundry, Hardhat, Uniswap v4, 1inch Aqua and SwapVM, Chainlink CRE, viem, Web3.py, Ethereum testnets · **Agents and payments:** Claude, MCP, x402, Privy, KeeperHub, json-rules-engine, PayPal Orders v2 and Payouts · **Apps, data and tests:** TypeScript, Node.js, React, Vite, Next.js, Python, FastAPI, Sentinel-2 imagery, Vitest, GitHub Actions</sub>
+
+<br>
+
+<a href="https://janshafin.github.io/My_Portfolio/">
+  <img src="./assets/profile.webp" width="100%" alt="Aim. A plaster turntable turns once: six stacks in a ring, one per interest, around a single gold block at the centre, the aim.">
+</a>
+
+**Aim** — Ethereum systems where autonomous agents can act, and can’t cheat. I go after projects where an agent handles real money, because then the rules have to live in the code, not in a promise.<br>
+<sub>**Into:** blockchain · artificial intelligence · creative technology · fashion · digital culture · hackathons · Based in Chennai, India</sub>
+
+<br>
+
+**Also** — [GigForge](https://github.com/Janshafin/gigforce), an AI co-founder for freelancers, [live](https://gigforce-iota.vercel.app) · [LifeOS Agent](https://github.com/Janshafin/lifeos_agent), an OpenEnv RL environment for cascading personal crises with five verifiable reward functions; 80 GRPO steps raised the best sample from 0.840 to 0.890, while the five-sample average fell to 0.772 ([Space](https://huggingface.co/spaces/heyjan/lifeos-agent)) · [GrantPath](https://github.com/Janshafin/grantpath), a hyperlocal scholarship finder that drafts essays with Claude.
 
 **Contact** — [janshafin.github.io/My_Portfolio](https://janshafin.github.io/My_Portfolio/) · [janshafin09@gmail.com](mailto:janshafin09@gmail.com) · [+91 63690 56143](tel:+916369056143)

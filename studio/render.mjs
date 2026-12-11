@@ -13,7 +13,7 @@ import sharp from "sharp";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(process.env.OUT || resolve(ROOT, "../assets"));
-const ALL = ["hero", "breakwater", "flasharb", "trustline", "custodian", "adgent", "bluecarbon"];
+const ALL = ["hero", "breakwater", "flasharb", "trustline", "custodian", "adgent", "bluecarbon", "hackathons", "toolchain", "profile"];
 const STILLS = new Set([]);
 const DPR = Number(process.env.DPR || 1.25);   // 1500px wide: sharp at GitHub's 896px column on retina
 

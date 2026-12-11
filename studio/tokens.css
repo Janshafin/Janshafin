@@ -1,26 +1,39 @@
-/* MINTED TYPE. The 3D letters are Unbounded; everything printed on the plate is Manrope, small and quiet. */
-@font-face { font-family: "Unbounded"; font-weight: 200 900; font-display: block;
-  src: url("/node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2") format("woff2"); }
-@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block;
-  src: url("/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2"); }
+/* KLEIN. Type printed over the blue room: Schibsted Grotesk for words, IBM Plex Mono for data.
+   Bone white, square corners, no cards, no glass. */
+@font-face { font-family: "Schibsted"; font-weight: 400 900; font-display: block;
+  src: url("/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-display: block;
+  src: url("/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; font-display: block;
+  src: url("/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 
+:root { --bone: #F1ECE2; --gold: #E2B455; --dim: rgba(241, 236, 226, .62); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; }
-body { -webkit-font-smoothing: antialiased; font-family: "Manrope", system-ui, sans-serif; font-feature-settings: "tnum"; }
-
-.card { position: relative; overflow: hidden; border-radius: 24px; background: #111; }
+body { -webkit-font-smoothing: antialiased; font-family: "Schibsted", system-ui, sans-serif; color: var(--bone); }
+.card { position: relative; overflow: hidden; background: #0A1A6E; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ui { position: absolute; inset: 0; }
 
-/* plate furniture */
-.mt { position: absolute; inset: 0; }
-.mt .top { position: absolute; left: 32px; right: 32px; top: 26px; display: flex; gap: 24px; font-size: 13px; font-weight: 500; letter-spacing: .01em; }
-.mt .top b { font-weight: 800; }
-.mt .top .seed { margin-left: auto; opacity: .7; font-weight: 600; letter-spacing: .04em; }
-.mt .traits { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 8px; }
-.mt .trait { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 9px; border-radius: 12px;
-  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
-.mt .trait .k { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-.mt .trait .v { font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; overflow-wrap: anywhere; }
-.mt .trait .r { font-size: 10px; font-weight: 600; opacity: .55; }
-.lede { position: absolute; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
+.k { position: absolute; inset: 0; }
+.k-top { position: absolute; left: 44px; right: 44px; top: 34px; display: flex; gap: 34px;
+  font: 500 12px/1 "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.k-top span:first-child { color: var(--bone); }
+.k-top .r { margin-left: auto; }
+.k-name { position: absolute; left: 38px; top: 74px; font-weight: 800; font-size: 150px; line-height: .84;
+  letter-spacing: -.055em; color: var(--bone); }
+.k-lede { position: absolute; left: 44px; top: 352px; width: 330px; font-weight: 500; font-size: 19px; line-height: 1.3;
+  letter-spacing: -.012em; color: var(--bone); }
+.k-foot { position: absolute; left: 44px; bottom: 34px; display: flex; gap: 30px;
+  font: 500 12px/1 "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
+.k-foot span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 1px 0; background: var(--gold); }
+
+/* lot plates */
+.lot-no { position: absolute; left: 44px; top: 70px; font: 500 15px/1 "Plex Mono", monospace; letter-spacing: .1em; color: var(--gold); }
+.lot-name { position: absolute; left: 40px; top: 92px; font-weight: 800; font-size: 96px; line-height: .9; letter-spacing: -.05em; }
+.lot-sub { position: absolute; left: 44px; top: 196px; width: 380px; font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
+.cond { position: absolute; right: 44px; top: 30px; padding: 8px 12px; border: 1px solid var(--gold);
+  font: 500 11px/1 "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.tag { position: absolute; font: 500 12px/1.35 "Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.tag b { display: block; font: 800 34px/1 "Schibsted", sans-serif; letter-spacing: -.03em; text-transform: none; color: var(--bone); margin-bottom: 6px; }
+.tag b.g { color: var(--gold); }

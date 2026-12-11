@@ -1,52 +1,64 @@
-// Hero: JAN SHAFIN minted in puffy type. The letters drift apart on their own phases, then snap
-// into the lockup (the mint) and a ring of light runs out across the floor.
-import { minted } from "./minted.js";
-import { layout, quat, TAU, ease, spring } from "./type3d.js";
+// COVER: a field of plaster towers, each one stacked from blocks. A confirmation wave crosses
+// the field every loop: each tower lifts as the wave reaches it and settles back into place.
+// A few blocks are gold leaf. The name is set over the room as type, not as geometry.
+import { kleinPlate } from "./klein.js";
 
-const GLSL_AFTER = /* glsl */ `
-#define FLOORFX
-uniform float uPulseR;
-vec3 floorFx(vec3 p){
-  float r = length(p.xz - vec2(0., 0.));
-  float k = uPulse;
-  float ring = exp(-pow((r - k * 11.) * 2.2, 2.)) * (1. - k) * step(.001, k);
-  return uRim * ring * 2.2;
+const GLSL = /* glsl */ `
+const float U = .30;                                    // one block
+const vec2 C0 = vec2(4.1, -1.6);                       // the sculpture's centre
+const float N = 10.;                                     // half-width, in blocks
+
+float rise(vec2 id){
+  // the skyline: low plinths in front, a few tall stacks deeper in
+  // terraces that only ever rise toward the middle (so no pits), swept by a long slow swell,
+  // and spires that only add height
+  float c = 1. - max(abs(id.x + .5), abs(id.y + .5)) / (N + 1.);
+  float terr = floor(1. + 7. * c);
+  float spire = step(.86, hash12(floor(id / 2.) + 11.)) * floor(4. + 8. * c * hash12(floor(id / 2.) + 3.));
+  return max(terr, spire);
+}
+float gild(vec2 id){
+  // the gilding front: crosses the sculpture once per loop; each top block turns gold, then back
+  float ph = fract(uT - (id.x * .8 + id.y * .45 + 12.) / 26.);
+  float x = ph * 6.;
+  return smoothstep(0., .18, x) * smoothstep(1., .82, x);   // a crisp band: blocks turn fully gold, then back
+}
+float bounds(vec3 p){ vec2 pl = p.xz - C0; return sdBox(vec3(pl.x, p.y - 2., pl.y), vec3(N * U + .2, 2.4, N * U + .2)); }
+vec2 map(vec3 p){
+  vec2 res = vec2(p.y, 0.);
+  vec2 pl = p.xz - C0;
+  vec2 id0 = floor(pl / U);
+  // exact distance: the nearest of the 3x3 neighbouring columns (steps are capped at one cell)
+  for(int j = -1; j <= 1; j++) for(int i = -1; i <= 1; i++){
+    vec2 id = id0 + vec2(i, j);
+    if(max(abs(id.x + .5), abs(id.y + .5)) > N) continue;
+    vec2 q = pl - (id + .5) * U;
+    float n = rise(id), top = n * U;
+    // one solid column per cell; the joints between its blocks are engraved by the shader
+    float d = sdRBox(vec3(q.x, p.y - top * .5, q.y), vec3(U * .5, top * .5, U * .5), .008);   // columns touch: no slots for light to leak through
+    if(d < res.x){
+      float m = 1.;
+      if(p.y > top - U) m = n > 7. ? 2. : 1. + gild(id);   // capstones stay gold; the rest gild as the front passes
+      res = vec2(d, m);
+    }
+  }
+  return res;
+}
+void cam(float t, out vec3 ro, out vec3 ta, out float zoom){
+  float a = 6.28318 * t;
+  ro = vec3(-1.5 + .3 * sin(a), 3.05 + .06 * cos(a), 5.6);
+  ta = vec3(2.75, .75, -1.7);
+  zoom = 2.05;
 }`;
 
-export default minted({
-  w: 1200, h: 700, frames: 96, repo: "Janshafin", index: "Genesis",
-  palettes: ["Ultraviolet", "Cobalt", "Sunset"], materials: ["Pearl", "Mercury"],
-  chars: "JANSHAFIN", R: .17,
-  cam: { ro: [0, 2.2, 12.5], ta: [0, 2.0, 0], zoom: 2.75 },
-  traits: ({ pal, mat, sha }) => [
-    ["Role", "Web3 developer, creative director"], ["Thesis", "Culture plus code"], ["Chain", "Ethereum"],
-    ["Minted", "6 builds in 2026"], ["Material", mat], ["Backdrop", pal], ["Seed", sha],
-  ],
-  init(env) {
-    const l1 = layout(env.atlas, "JAN", { y: 2.75 });
-    const l2 = layout(env.atlas, "SHAFIN", { y: 1.35 });
-    env.home = [...l1, ...l2];
-    env.drift = env.home.map(() => ({
-      d: [(env.S.rnd() - .5) * 1.1, (env.S.rnd() - .35) * .7, (env.S.rnd() - .5) * 2.],
-      ax: [env.S.rnd() - .5, env.S.rnd() - .5, env.S.rnd() - .5], ang: (env.S.rnd() - .5) * 1.5,
-      ph: env.S.rnd() * TAU,
-    }));
-  },
-  choreo(t, env) {
-    // apart, hold, snap home with a little overshoot
-    const amp = t < .55 ? ease(t / .3) : 1 - spring((t - .55) / .1);
-    const squash = 1 - .1 * Math.exp(-(((t - .62) / .03) ** 2));
-    return env.home.map((h, i) => {
-      const d = env.drift[i];
-      const live = Math.min(1, amp * 4);              // still once the word is minted
-      const bob = Math.sin(TAU * t * 2 + d.ph) * .05 * live;
-      return {
-        pos: [h.x + d.d[0] * amp, h.y + .2 + d.d[1] * amp + bob, d.d[2] * amp],
-        gi: h.gi, q: quat(...d.ax, d.ang * amp + Math.sin(TAU * t + d.ph) * .06 * live),
-        s: 1, mat: env.matId, squash,
-      };
-    });
-  },
-  extra(plate, t) { plate.set("uPulse", t > .6 ? Math.min((t - .6) / .38, 1) : 0); },
-  glslAfter: GLSL_AFTER,
-});
+export default {
+  w: 1200, h: 660, frames: 80, fps: 20,
+  html: `
+  <div class="k">
+    <div class="k-top"><span>Jan Shafin</span><span>Works 2026</span><span class="r">github.com/Janshafin</span></div>
+    <h1 class="k-name">Jan<br>Shafin</h1>
+    <p class="k-lede">Ethereum systems where autonomous agents can act, and can’t cheat.</p>
+    <div class="k-foot"><span>Web3 developer</span><span>Creative director</span><span>Culture + code</span></div>
+  </div>`,
+  setup: ({ canvas, w, h, dpr }) => kleinPlate({ canvas, w, h, dpr, glsl: GLSL, step: 0.27 }),
+};
